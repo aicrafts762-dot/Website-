@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Mr Developer | Premium Portfolio</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        colors: {
+          "primary-container": "#00e5ff",
+          "on-primary-container": "#00363d",
+          "primary": "#c3f5ff",
+          "secondary-container": "#00bdfd",
+          "on-secondary-container": "#004964",
+          "secondary": "#8bd5ff",
+          "on-surface": "#e2e2e2",
+          "on-surface-variant": "#bac9cc",
+          "background": "#070b18",
+          "surface-dark": "#0d1327",
+          "surface-container-lowest": "#0c0f0f",
+          "glass-fill": "rgba(255, 255, 255, 0.08)",
+          "glass-border": "rgba(255, 255, 255, 0.1)",
+          "accent-glow": "rgba(0, 229, 255, 0.35)"
+        },
+        borderRadius: { DEFAULT: "0.25rem", lg: "0.5rem", xl: "0.75rem", full: "9999px" },
+        spacing: {
+          gutter: "25px", "stack-lg": "45px", "container-margin": "8%",
+          "stack-md": "30px", "stack-sm": "15px", "section-padding": "100px"
+        },
+        fontFamily: { beVietnamPro: ["Be Vietnam Pro", "sans-serif"] }
+      }
+    }
+  }
+</script>
+<style>
+    body{background-color:#070b18;font-family:'Be Vietnam Pro',sans-serif;color:#e2e2e2;overflow-x:hidden;}
+    .glass-card{background:rgba(255,255,255,.08);backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.1);transition:all .3s cubic-bezier(.4,0,.2,1);}
+    .glass-card:hover{transform:translateY(-10px);box-shadow:0 0 30px rgba(0,229,255,.25);border-color:rgba(0,229,255,.4);}
+    .text-glow{text-shadow:0 0 15px rgba(0,229,255,.5);}
+    .btn-primary{background:linear-gradient(90deg,#00e5ff 0%,#7ad0ff 100%);color:#070b18;transition:all .3s ease;}
+    .btn-primary:hover{transform:scale(1.05);box-shadow:0 0 20px rgba(0,229,255,.5);}
+    .btn-primary:disabled{opacity:.6;cursor:not-allowed;transform:none;}
+    .btn-secondary{border:2px solid #00e5ff;color:#fff;transition:all .3s ease;}
+    .btn-secondary:hover{background:#00e5ff;color:#070b18;}
+    .material-symbols-outlined{font-variation-settings:'FILL' 0,'wght' 400,'GRAD' 0,'opsz' 24;vertical-align:middle;}
+    .typing-cursor::after{content:'|';animation:blink 1s infinite;color:#00e5ff;}
+    @keyframes blink{0%,100%{opacity:1;}50%{opacity:0;}}
+    #loader{position:fixed;inset:0;background:#070b18;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:9999;transition:.5s;}
+    .loader-circle{width:60px;height:60px;border:5px solid rgba(255,255,255,.15);border-top:5px solid #00e5ff;border-radius:50%;animation:spin 1s linear infinite;}
+    @keyframes spin{100%{transform:rotate(360deg);}}
+    .bg-cyber-gradient{background:radial-gradient(circle at top right,rgba(0,229,255,.1),transparent),radial-gradient(circle at bottom left,rgba(122,208,255,.05),transparent);}
+    #mobile-menu{max-height:0;overflow:hidden;transition:max-height .35s ease;}
+    #mobile-menu.open{max-height:400px;}
+    .project-track{scroll-behavior:smooth;scroll-snap-type:x mandatory;}
+    .project-track>div{scroll-snap-align:start;}
+    #lightbox{transition:opacity .3s ease;}
+    .toast{transition:opacity .3s ease, transform .3s ease;}
+    .no-scrollbar::-webkit-scrollbar{display:none;}
+    .no-scrollbar{-ms-overflow-style:none;scrollbar-width:none;}
+</style>
+</head>
+<body class="bg-background selection:bg-primary-container selection:text-on-primary-container">
+
+<!-- Loader -->
+<div id="loader"><div class="loader-circle"></div></div>
+
+<!-- Toast -->
+<div id="toast" class="toast fixed bottom-6 left-1/2 -translate-x-1/2 opacity-0 pointer-events-none translate-y-4 bg-surface-dark border border-glass-border text-on-surface px-6 py-3 rounded-full shadow-lg z-[999] text-sm"></div>
+
+<!-- TopNavBar -->
+<nav class="fixed top-4 left-1/2 -translate-x-1/2 w-[92%] rounded-[28px] bg-glass-fill backdrop-blur-[18px] border border-glass-border shadow-accent-glow z-50">
+<div class="flex justify-between items-center px-8 py-4">
+<div class="font-bold text-xl text-primary tracking-tight">Mr Developer</div>
+<div class="hidden md:flex gap-8">
+<a class="text-primary font-bold border-b-2 border-primary pb-1 transition-all" href="#home">Home</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors duration-300" href="#projects">Projects</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors duration-300" href="#skills">Skills</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors duration-300" href="#services">Services</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors duration-300" href="#contact">Contact</a>
+</div>
+<a class="hidden md:inline-block bg-primary-container text-on-primary-container px-6 py-2 rounded-full font-bold hover:scale-105 transition-all duration-300 active:scale-95" href="#contact">Hire Me</a>
+<button id="menu-btn" class="md:hidden text-on-surface text-3xl" aria-label="Toggle menu">
+<span class="material-symbols-outlined" id="menu-icon">menu</span>
+</button>
+</div>
+<div id="mobile-menu" class="md:hidden flex flex-col items-center gap-2 px-8">
+<a class="mobile-link w-full text-center py-3 text-on-surface-variant hover:text-primary transition-colors" href="#home">Home</a>
+<a class="mobile-link w-full text-center py-3 text-on-surface-variant hover:text-primary transition-colors" href="#projects">Projects</a>
+<a class="mobile-link w-full text-center py-3 text-on-surface-variant hover:text-primary transition-colors" href="#skills">Skills</a>
+<a class="mobile-link w-full text-center py-3 text-on-surface-variant hover:text-primary transition-colors" href="#services">Services</a>
+<a class="mobile-link w-full text-center py-3 text-on-surface-variant hover:text-primary transition-colors" href="#contact">Contact</a>
+<a class="mobile-link w-full text-center py-3 mb-3 bg-primary-container text-on-primary-container rounded-full font-bold" href="#contact">Hire Me</a>
+</div>
+</nav>
+
+<!-- Hero Section -->
+<section class="min-h-screen flex flex-col items-center justify-center pt-32 px-container-margin relative overflow-hidden bg-cyber-gradient" id="home">
+<div class="grid md:grid-cols-2 gap-12 items-center relative z-10 w-full max-w-7xl">
+<div class="order-2 md:order-1 space-y-8">
+<div class="space-y-4">
+<h1 class="text-5xl md:text-6xl font-extrabold text-primary-container">Mr Developer</h1>
+<div class="text-2xl md:text-3xl text-secondary h-12 flex items-center">
+<span class="typing-cursor" id="typing-text"></span>
+</div>
+<p class="text-lg text-on-surface-variant max-w-xl">
+I create premium responsive websites with beautiful animations and modern UI. Blending technical mastery with creative flair for high-end digital experiences.
+</p>
+<div class="flex flex-wrap gap-6 text-on-surface-variant">
+<a class="flex items-center gap-2 hover:text-primary-container transition-colors" href="mailto:aicrafts762@gmail.com"><span class="material-symbols-outlined text-lg">mail</span>aicrafts762@gmail.com</a>
+<a class="flex items-center gap-2 hover:text-primary-container transition-colors" href="tel:+918252806685"><span class="material-symbols-outlined text-lg">call</span>+91 82528 06685</a>
+</div>
+</div>
+<div class="flex flex-wrap gap-4">
+<a class="btn-primary px-10 py-4 rounded-full font-bold flex items-center gap-2" href="#projects">
+View Projects
+<span class="material-symbols-outlined">arrow_forward</span>
+</a>
+<a class="btn-secondary px-10 py-4 rounded-full font-bold" href="#contact">Hire Me</a>
+</div>
+</div>
+<div class="order-1 md:order-2 flex justify-center">
+<div class="relative w-64 h-64 md:w-80 md:h-80">
+<div class="absolute inset-0 bg-primary-container blur-3xl opacity-20 rounded-full animate-pulse"></div>
+<div class="relative w-full h-full rounded-3xl overflow-hidden glass-card border-2 border-primary-container/30 flex items-center justify-center">
+<span class="material-symbols-outlined text-[140px] text-primary-container/70">code_blocks</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- About Section -->
+<section class="py-section-padding px-container-margin" id="about">
+<div class="max-w-7xl mx-auto">
+<div class="text-center mb-20">
+<h2 class="text-4xl font-bold text-primary mb-4">About Me</h2>
+<div class="w-20 h-1 bg-primary-container mx-auto rounded-full"></div>
+</div>
+<div class="glass-card p-12 rounded-[2.5rem] flex flex-col md:flex-row gap-12 items-center">
+<div class="w-full md:w-1/3 aspect-square glass-card rounded-2xl flex items-center justify-center">
+<span class="material-symbols-outlined text-[100px] text-primary-container/70">terminal</span>
+</div>
+<div class="w-full md:w-2/3 space-y-6">
+<h3 class="text-2xl font-semibold text-primary-container">Architecting the Digital Future</h3>
+<p class="text-lg text-on-surface-variant">
+I am a multidisciplinary developer focused on crafting immersive digital experiences. With a foundation in high-performance engineering and an eye for minimalist luxury, I bridge the gap between complex backend logic and pixel-perfect frontend interfaces.
+</p>
+<p class="text-lg text-on-surface-variant">
+My philosophy revolves around 'Invisible Design' — where the technology is powerful enough to be seamless, and the UI is intuitive enough to feel like second nature.
+</p>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-6 pt-6">
+<div class="text-center p-4 glass-card rounded-xl"><div class="text-2xl font-bold text-primary-container">5+</div><div class="text-sm">Years Exp.</div></div>
+<div class="text-center p-4 glass-card rounded-xl"><div class="text-2xl font-bold text-primary-container">120+</div><div class="text-sm">Projects</div></div>
+<div class="text-center p-4 glass-card rounded-xl"><div class="text-2xl font-bold text-primary-container">45+</div><div class="text-sm">Clients</div></div>
+<div class="text-center p-4 glass-card rounded-xl"><div class="text-2xl font-bold text-primary-container">100%</div><div class="text-sm">Happy</div></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- Skills Section -->
+<section class="py-section-padding px-container-margin bg-surface-container-lowest/50" id="skills">
+<div class="max-w-7xl mx-auto">
+<div class="text-center mb-20">
+<h2 class="text-4xl font-bold text-primary mb-4">Tech Mastery</h2>
+<p class="text-on-surface-variant">Precision tools for modern challenges</p>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter">
+<div class="glass-card p-8 rounded-3xl text-center group">
+<div class="w-16 h-16 mx-auto mb-6 bg-primary-container/10 rounded-2xl flex items-center justify-center group-hover:bg-primary-container transition-colors duration-500">
+<span class="material-symbols-outlined text-4xl text-primary-container group-hover:text-on-primary-container transition-colors duration-500">html</span></div>
+<h3 class="font-semibold text-on-surface mb-2">HTML5</h3>
+<p class="text-on-surface-variant text-sm">Semantic architecture for robust web structures.</p>
+</div>
+<div class="glass-card p-8 rounded-3xl text-center group">
+<div class="w-16 h-16 mx-auto mb-6 bg-secondary-container/10 rounded-2xl flex items-center justify-center group-hover:bg-secondary-container transition-colors duration-500">
+<span class="material-symbols-outlined text-4xl text-secondary-container group-hover:text-on-secondary-container transition-colors duration-500">css</span></div>
+<h3 class="font-semibold text-on-surface mb-2">CSS3</h3>
+<p class="text-on-surface-variant text-sm">Fluid layouts and intricate glassmorphism styles.</p>
+</div>
+<div class="glass-card p-8 rounded-3xl text-center group">
+<div class="w-16 h-16 mx-auto mb-6 bg-primary-container/10 rounded-2xl flex items-center justify-center group-hover:bg-primary-container transition-colors duration-500">
+<span class="material-symbols-outlined text-4xl text-primary-container group-hover:text-on-primary-container transition-colors duration-500">javascript</span></div>
+<h3 class="font-semibold text-on-surface mb-2">JavaScript</h3>
+<p class="text-on-surface-variant text-sm">Dynamic logic and interactive micro-animations.</p>
+</div>
+<div class="glass-card p-8 rounded-3xl text-center group">
+<div class="w-16 h-16 mx-auto mb-6 bg-secondary-container/10 rounded-2xl flex items-center justify-center group-hover:bg-secondary-container transition-colors duration-500">
+<span class="material-symbols-outlined text-4xl text-secondary-container group-hover:text-on-secondary-container transition-colors duration-500">php</span></div>
+<h3 class="font-semibold text-on-surface mb-2">PHP</h3>
+<p class="text-on-surface-variant text-sm">Powerful server-side processing and integrations.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- Projects Section -->
+<section class="py-section-padding px-container-margin" id="projects">
+<div class="max-w-7xl mx-auto">
+<div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-8">
+<div>
+<h2 class="text-4xl font-bold text-primary mb-4">Featured Projects</h2>
+<p class="text-on-surface-variant">Selected works from my professional gallery.</p>
+</div>
+<div class="flex gap-4">
+<button id="prev-btn" class="w-12 h-12 rounded-full glass-card flex items-center justify-center hover:bg-primary-container hover:text-on-primary-container transition-all" aria-label="Previous project">
+<span class="material-symbols-outlined">chevron_left</span></button>
+<button id="next-btn" class="w-12 h-12 rounded-full glass-card flex items-center justify-center hover:bg-primary-container hover:text-on-primary-container transition-all" aria-label="Next project">
+<span class="material-symbols-outlined">chevron_right</span></button>
+</div>
+</div>
+
+<div id="project-track" class="project-track flex gap-gutter overflow-x-auto pb-4 -mx-1 px-1 no-scrollbar">
+
+<div class="glass-card rounded-[2rem] overflow-hidden group min-w-[85%] sm:min-w-[45%] lg:min-w-[31%]">
+<div class="relative aspect-video overflow-hidden flex items-center justify-center bg-surface-dark">
+<span class="material-symbols-outlined text-7xl text-primary-container/60">dashboard</span>
+</div>
+<div class="p-8">
+<div class="text-xs text-primary-container mb-2 uppercase tracking-widest">Digital Showcase</div>
+<h3 class="text-xl font-semibold text-on-surface mb-4">Portfolio Website</h3>
+<p class="text-on-surface-variant text-sm mb-6">A high-performance personal gallery built for creative professionals.</p>
+<button class="view-project-btn btn-secondary w-full py-3 rounded-xl font-semibold flex items-center justify-center gap-2"
+  data-title="Portfolio Website" data-icon="dashboard"
+  data-desc="A high-performance personal gallery built for creative professionals, featuring glassmorphism UI, smooth scroll reveals, and a fully working contact form.">
+View Details <span class="material-symbols-outlined text-sm">open_in_new</span></button>
+</div>
+</div>
+
+<div class="glass-card rounded-[2rem] overflow-hidden group min-w-[85%] sm:min-w-[45%] lg:min-w-[31%]">
+<div class="relative aspect-video overflow-hidden flex items-center justify-center bg-surface-dark">
+<span class="material-symbols-outlined text-7xl text-secondary-container/60">business_center</span>
+</div>
+<div class="p-8">
+<div class="text-xs text-primary-container mb-2 uppercase tracking-widest">Corporate Excellence</div>
+<h3 class="text-xl font-semibold text-on-surface mb-4">Business Website</h3>
+<p class="text-on-surface-variant text-sm mb-6">Secure, scalable, and sophisticated solutions for modern enterprise.</p>
+<button class="view-project-btn btn-secondary w-full py-3 rounded-xl font-semibold flex items-center justify-center gap-2"
+  data-title="Business Website" data-icon="business_center"
+  data-desc="Secure, scalable, and sophisticated solutions for modern enterprise, built with clean architecture and fast load times.">
+View Details <span class="material-symbols-outlined text-sm">open_in_new</span></button>
+</div>
+</div>
+
+<div class="glass-card rounded-[2rem] overflow-hidden group min-w-[85%] sm:min-w-[45%] lg:min-w-[31%]">
+<div class="relative aspect-video overflow-hidden flex items-center justify-center bg-surface-dark">
+<span class="material-symbols-outlined text-7xl text-primary-container/60">shopping_cart</span>
+</div>
+<div class="p-8">
+<div class="text-xs text-primary-container mb-2 uppercase tracking-widest">Global Commerce</div>
+<h3 class="text-xl font-semibold text-on-surface mb-4">E-Commerce Site</h3>
+<p class="text-on-surface-variant text-sm mb-6">Optimized conversion funnels and premium product display modules.</p>
+<button class="view-project-btn btn-secondary w-full py-3 rounded-xl font-semibold flex items-center justify-center gap-2"
+  data-title="E-Commerce Site" data-icon="shopping_cart"
+  data-desc="Optimized conversion funnels and premium product display modules, with cart, checkout, and payment integration.">
+View Details <span class="material-symbols-outlined text-sm">open_in_new</span></button>
+</div>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- Services Section -->
+<section class="py-section-padding px-container-margin relative overflow-hidden" id="services">
+<div class="max-w-7xl mx-auto relative z-10">
+<div class="text-center mb-20">
+<h2 class="text-4xl font-bold text-primary mb-4">Premium Services</h2>
+<p class="text-on-surface-variant">Tailored solutions for discerning clients</p>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-10">
+<div class="glass-card p-10 rounded-[2.5rem] flex flex-col items-start gap-6 border-l-4 border-l-primary-container">
+<span class="material-symbols-outlined text-5xl text-primary-container">palette</span>
+<h3 class="text-xl font-semibold text-on-surface">Website Design</h3>
+<p class="text-on-surface-variant">Creating visually stunning, high-end interfaces that command attention and drive engagement.</p>
+<ul class="space-y-3 text-sm text-on-surface-variant">
+<li class="flex items-center gap-2"><span class="material-symbols-outlined text-primary-container text-sm">check_circle</span> UI/UX Strategy</li>
+<li class="flex items-center gap-2"><span class="material-symbols-outlined text-primary-container text-sm">check_circle</span> Glassmorphism Layouts</li>
+<li class="flex items-center gap-2"><span class="material-symbols-outlined text-primary-container text-sm">check_circle</span> Brand Identity</li>
+</ul>
+<button class="service-cta w-full mt-2 btn-secondary py-3 rounded-xl font-semibold" data-service="Website Design">Enquire Now</button>
+</div>
+<div class="glass-card p-10 rounded-[2.5rem] flex flex-col items-start gap-6 border-l-4 border-l-secondary-container">
+<span class="material-symbols-outlined text-5xl text-secondary-container">terminal</span>
+<h3 class="text-xl font-semibold text-on-surface">Website Development</h3>
+<p class="text-on-surface-variant">Turning designs into reality with clean, efficient, secure, cross-platform code.</p>
+<ul class="space-y-3 text-sm text-on-surface-variant">
+<li class="flex items-center gap-2"><span class="material-symbols-outlined text-secondary-container text-sm">check_circle</span> React/Vue Integration</li>
+<li class="flex items-center gap-2"><span class="material-symbols-outlined text-secondary-container text-sm">check_circle</span> Custom CMS Solutions</li>
+<li class="flex items-center gap-2"><span class="material-symbols-outlined text-secondary-container text-sm">check_circle</span> API Connectivity</li>
+</ul>
+<button class="service-cta w-full mt-2 btn-secondary py-3 rounded-xl font-semibold" data-service="Website Development">Enquire Now</button>
+</div>
+<div class="glass-card p-10 rounded-[2.5rem] flex flex-col items-start gap-6 border-l-4 border-l-primary-container">
+<span class="material-symbols-outlined text-5xl text-primary-container">speed</span>
+<h3 class="text-xl font-semibold text-on-surface">Website Maintenance</h3>
+<p class="text-on-surface-variant">Proactive support ensuring your digital assets stay secure and performant.</p>
+<ul class="space-y-3 text-sm text-on-surface-variant">
+<li class="flex items-center gap-2"><span class="material-symbols-outlined text-primary-container text-sm">check_circle</span> Performance Audits</li>
+<li class="flex items-center gap-2"><span class="material-symbols-outlined text-primary-container text-sm">check_circle</span> Security Patching</li>
+<li class="flex items-center gap-2"><span class="material-symbols-outlined text-primary-container text-sm">check_circle</span> Content Updates</li>
+</ul>
+<button class="service-cta w-full mt-2 btn-secondary py-3 rounded-xl font-semibold" data-service="Website Maintenance">Enquire Now</button>
+</div>
+</div>
+</div>
+</section>
+
+<!-- Contact Section -->
+<section class="py-section-padding px-container-margin bg-surface-container-lowest" id="contact">
+<div class="max-w-5xl mx-auto">
+<div class="glass-card p-8 md:p-16 rounded-[3rem] shadow-2xl relative overflow-hidden">
+<div class="text-center mb-12">
+<h2 class="text-4xl font-bold text-primary mb-4">Get In Touch</h2>
+<p class="text-on-surface-variant">Let's build something extraordinary together.</p>
+<div class="flex flex-wrap justify-center gap-8 mt-8 text-on-surface-variant">
+<a class="flex items-center gap-2 hover:text-primary-container transition-colors" href="mailto:aicrafts762@gmail.com"><span class="material-symbols-outlined">mail</span>aicrafts762@gmail.com</a>
+<a class="flex items-center gap-2 hover:text-primary-container transition-colors" href="tel:+918252806685"><span class="material-symbols-outlined">call</span>+91 82528 06685</a>
+</div>
+</div>
+<form class="space-y-8 relative z-10" id="contactForm">
+<div class="grid md:grid-cols-2 gap-8">
+<div class="space-y-2">
+<label class="ml-2 text-sm">Name</label>
+<input class="w-full bg-surface-dark border-none rounded-2xl p-4 text-on-surface placeholder:text-on-surface-variant/40 focus:ring-2 focus:ring-primary-container transition-all" name="from_name" placeholder="Your Full Name" required type="text"/>
+</div>
+<div class="space-y-2">
+<label class="ml-2 text-sm">Email</label>
+<input class="w-full bg-surface-dark border-none rounded-2xl p-4 text-on-surface placeholder:text-on-surface-variant/40 focus:ring-2 focus:ring-primary-container transition-all" name="reply_to" placeholder="hello@example.com" required type="email"/>
+</div>
+</div>
+<div class="space-y-2">
+<label class="ml-2 text-sm">Subject</label>
+<input class="w-full bg-surface-dark border-none rounded-2xl p-4 text-on-surface placeholder:text-on-surface-variant/40 focus:ring-2 focus:ring-primary-container transition-all" name="subject" id="subject-input" placeholder="Project Inquiry" required type="text"/>
+</div>
+<div class="space-y-2">
+<label class="ml-2 text-sm">Message</label>
+<textarea class="w-full bg-surface-dark border-none rounded-2xl p-4 text-on-surface placeholder:text-on-surface-variant/40 focus:ring-2 focus:ring-primary-container transition-all" name="message" placeholder="Tell me about your project..." required rows="5"></textarea>
+</div>
+<button class="w-full btn-primary py-5 rounded-2xl font-bold flex items-center justify-center gap-3" type="submit" id="submit-btn">
+<span id="submit-label">Send Message</span>
+<span class="material-symbols-outlined">send</span>
+</button>
+</form>
+</div>
+</div>
+</section>
+
+<!-- Footer -->
+<footer class="w-full py-gutter border-t border-glass-border bg-surface-container-lowest flex flex-col md:flex-row justify-between items-center gap-4 px-container-margin">
+<div class="font-bold text-primary">Mr Developer</div>
+<p class="text-sm text-on-surface-variant text-center">© 2026 Mr Developer. Built with precision. &nbsp;|&nbsp; aicrafts762@gmail.com &nbsp;|&nbsp; +91 82528 06685</p>
+<a href="#home" class="text-sm text-on-surface-variant hover:text-primary transition-colors flex items-center gap-1">
+Back to top <span class="material-symbols-outlined text-base">arrow_upward</span></a>
+</footer>
+
+<!-- Lightbox -->
+<div id="lightbox" class="fixed inset-0 z-[998] bg-background/90 backdrop-blur-sm opacity-0 pointer-events-none flex items-center justify-center px-6">
+<div class="glass-card rounded-[2rem] max-w-lg w-full p-10 relative">
+<button id="lightbox-close" class="absolute top-5 right-5 w-10 h-10 rounded-full glass-card flex items-center justify-center hover:bg-primary-container hover:text-on-primary-container transition-all" aria-label="Close">
+<span class="material-symbols-outlined">close</span></button>
+<div class="w-full aspect-video bg-surface-dark rounded-2xl flex items-center justify-center mb-6">
+<span id="lightbox-icon" class="material-symbols-outlined text-7xl text-primary-container/70">dashboard</span>
+</div>
+<h3 id="lightbox-title" class="text-2xl font-bold text-primary-container mb-3"></h3>
+<p id="lightbox-desc" class="text-on-surface-variant mb-6"></p>
+<a href="#contact" id="lightbox-cta" class="btn-primary w-full py-3 rounded-xl font-semibold flex items-center justify-center gap-2">
+Discuss This Project <span class="material-symbols-outlined text-sm">arrow_forward</span></a>
+</div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<script>
+    // ---------- Loader ----------
+    window.addEventListener('load', () => {
+        const loader = document.getElementById('loader');
+        setTimeout(() => { loader.style.opacity = '0'; setTimeout(()=> loader.style.display='none', 500); }, 400);
+    });
+
+    // ---------- Toast helper ----------
+    function showToast(msg) {
+        const t = document.getElementById('toast');
+        t.textContent = msg;
+        t.classList.remove('opacity-0','translate-y-4','pointer-events-none');
+        t.classList.add('opacity-100','translate-y-0');
+        clearTimeout(window._toastTimer);
+        window._toastTimer = setTimeout(() => {
+            t.classList.add('opacity-0','translate-y-4','pointer-events-none');
+            t.classList.remove('opacity-100','translate-y-0');
+        }, 2800);
+    }
+
+    // ---------- Typing Effect ----------
+    const words = ["Frontend Developer", "Website Creator", "UI Designer", "Freelancer"];
+    let wordIndex = 0, charIndex = 0, isDeleting = false;
+    const typingText = document.getElementById('typing-text');
+    function type() {
+        const currentWord = words[wordIndex];
+        typingText.textContent = isDeleting
+            ? currentWord.substring(0, charIndex - 1)
+            : currentWord.substring(0, charIndex + 1);
+        charIndex += isDeleting ? -1 : 1;
+        let delta = isDeleting ? 100 : 150;
+        if (!isDeleting && charIndex === currentWord.length) { isDeleting = true; delta = 2000; }
+        else if (isDeleting && charIndex === 0) { isDeleting = false; wordIndex = (wordIndex + 1) % words.length; delta = 500; }
+        setTimeout(type, delta);
+    }
+    window.addEventListener('load', type);
+
+    // ---------- Mobile Menu ----------
+    const menuBtn = document.getElementById('menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const menuIcon = document.getElementById('menu-icon');
+    menuBtn.addEventListener('click', () => {
+        mobileMenu.classList.toggle('open');
+        menuIcon.textContent = mobileMenu.classList.contains('open') ? 'close' : 'menu';
+    });
+    document.querySelectorAll('.mobile-link').forEach(link => {
+        link.addEventListener('click', () => {
+            mobileMenu.classList.remove('open');
+            menuIcon.textContent = 'menu';
+        });
+    });
+
+    // ---------- Smooth Scroll (all # links) ----------
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            const id = this.getAttribute('href');
+            const target = document.querySelector(id);
+            if (target) {
+                e.preventDefault();
+                target.scrollIntoView({ behavior: 'smooth' });
+            }
+        });
+    });
+
+    // ---------- Active Nav Highlight ----------
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('nav a[href^="#"]');
+    window.addEventListener('scroll', () => {
+        let current = '';
+        sections.forEach(sec => {
+            if (window.scrollY >= sec.offsetTop - 160) current = sec.getAttribute('id');
+        });
+        navLinks.forEach(link => {
+            const isActive = link.getAttribute('href') === '#' + current;
+            link.classList.toggle('text-primary', isActive);
+            link.classList.toggle('font-bold', isActive);
+            link.classList.toggle('border-b-2', isActive);
+            link.classList.toggle('border-primary', isActive);
+        });
+    });
+
+    // ---------- Project Carousel ----------
+    const track = document.getElementById('project-track');
+    const prevBtn = document.getElementById('prev-btn');
+    const nextBtn = document.getElementById('next-btn');
+    function cardWidth() {
+        const card = track.querySelector('div');
+        return card ? card.getBoundingClientRect().width + 25 : 300;
+    }
+    prevBtn.addEventListener('click', () => track.scrollBy({ left: -cardWidth(), behavior: 'smooth' }));
+    nextBtn.addEventListener('click', () => track.scrollBy({ left: cardWidth(), behavior: 'smooth' }));
+
+    // ---------- Project Lightbox ----------
+    const lightbox = document.getElementById('lightbox');
+    const lightboxClose = document.getElementById('lightbox-close');
+    const lightboxTitle = document.getElementById('lightbox-title');
+    const lightboxDesc = document.getElementById('lightbox-desc');
+    const lightboxIcon = document.getElementById('lightbox-icon');
+
+    function openLightbox(title, desc, icon) {
+        lightboxTitle.textContent = title;
+        lightboxDesc.textContent = desc;
+        lightboxIcon.textContent = icon;
+        lightbox.classList.remove('opacity-0', 'pointer-events-none');
+    }
+    function closeLightbox() {
+        lightbox.classList.add('opacity-0', 'pointer-events-none');
+    }
+    document.querySelectorAll('.view-project-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            openLightbox(btn.dataset.title, btn.dataset.desc, btn.dataset.icon);
+        });
+    });
+    lightboxClose.addEventListener('click', closeLightbox);
+    lightbox.addEventListener('click', (e) => { if (e.target === lightbox) closeLightbox(); });
+    document.getElementById('lightbox-cta').addEventListener('click', closeLightbox);
+
+    // ---------- Service "Enquire Now" buttons ----------
+    document.querySelectorAll('.service-cta').forEach(btn => {
+        btn.addEventListener('click', () => {
+            document.querySelector('#contact').scrollIntoView({ behavior: 'smooth' });
+            const subjectInput = document.getElementById('subject-input');
+            subjectInput.value = 'Enquiry: ' + btn.dataset.service;
+            showToast('Tell me more about your ' + btn.dataset.service.toLowerCase() + ' project below');
+        });
+    });
+
+    // ---------- EmailJS Integration ----------
+    (function () {
+        emailjs.init({ publicKey: '0KvAKywAsd8SjhzgY' });
+    })();
+
+    document.getElementById('contactForm').addEventListener('submit', function (event) {
+        event.preventDefault();
+        const btn = document.getElementById('submit-btn');
+        const label = document.getElementById('submit-label');
+        const originalLabel = label.textContent;
+        label.textContent = 'Sending...';
+        btn.disabled = true;
+
+        emailjs.sendForm('service_0xj4ylc', 'template_egle7va', this)
+            .then(() => {
+                showToast('✅ Message sent successfully!');
+                this.reset();
+                label.textContent = originalLabel;
+                btn.disabled = false;
+            }, (error) => {
+                const reason = (error && (error.text || error.message)) ? (error.text || error.message) : 'Unknown error';
+                showToast('❌ Failed: ' + reason);
+                console.error('EmailJS Error:', error);
+                label.textContent = originalLabel;
+                btn.disabled = false;
+            });
+    });
+</script>
+</body>
+</html>
